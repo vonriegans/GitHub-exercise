@@ -1,16 +1,17 @@
 import pandas as pd
-from Bio.SeqUtils.ProtParam import ProteinAnalysis
-from Bio.Seq import Seq
-from Bio.SeqRecord import SeqRecord
-from Bio import SeqIO
 from scipy.stats import linregress
+from Bio import SeqIO
+from Bio.SeqRecord import SeqRecord
+from Bio.Seq import Seq
+from Bio.SeqUtils.ProtParam import ProteinAnalysis
 
 # -----------------------------
 # Read sequences
 # -----------------------------
 
-file_path = "input.fas"
-sequences = list(SeqIO.parse(file_path, "fastaa"))
+file_path = input("Enter the fasta. filename:")
+sequences = list(SeqIO.parse(file_path, "fasta-pearson"))
+
 
 # -----------------------------
 # Translate DNA sequences to proteins (longest ORF)
@@ -35,7 +36,7 @@ for record in sequences:
         # Split translated protein at stop codons ("*").
         # This gives fragments of amino acids between stop codons.
         fragments = str(protein).split("*")
-        longest_in_frame = maxx(fragments, key=len)
+        longest_in_frame = max(fragments, key=len)
 
         # Keep track of the longest ORF found so far across all frames
         if len(longest_in_frame) > len(best_orf):
@@ -94,6 +95,7 @@ for record in aa_sequences:
 
 df = pd.DataFrame(results)
 print(df.head())
+
 
 # -----------------------------
 # END
